@@ -1,0 +1,1 @@
+scene_names = ["KingsCollege",  "OldHospital", "ShopFacade", "StMarysChurch","GreatCourt"]

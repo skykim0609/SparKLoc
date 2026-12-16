@@ -1,0 +1,121 @@
+{
+    "model_params": {
+        "sh_degree": 3,
+        "model_path": "gaussian_models/7-scenes",
+        "model_postfix": "fm_dg",
+        "localizer_name": "new_vits_256",
+        "white_background": false,
+        "data_device": "cpu",
+        "eval": false,
+        "dim_l_app": 16,
+        "act_hidden_dim": 64,
+        "use_sh_coeffs": true
+    },
+    "dataset_params": {
+        "dataset_name": "7-scenes",
+        "load_image_at": "train",
+        "use_train_test_split": true,
+        "use_mask": false,
+        "root_dir": "data/7-scenes",
+        "colmap_folder_name": "colmap",
+        "image_folder_name": "images",
+        "ply_prefix": "points3D",
+        "colmap_folder_hints": [
+            "sfm_gt"
+        ],
+        "scene_name": "chess",
+        "seq_no": -1,
+        "full_scene_name": "",
+        "image_dir": "",
+        "colmap_dir": "",
+        "max_test_cam": -1
+    },
+    "pipeline_params": {
+        "compute_cov3D_python": false,
+        "debug": true,
+        "antialiasing": false
+    },
+    "optimization_params": {
+        "iterations": 30000,
+        "position_lr_init": 0.00016,
+        "position_lr_final": 1.6e-06,
+        "position_lr_delay_mult": 0.01,
+        "position_lr_max_steps": 20000,
+        "opacity_lr": 0.05,
+        "scaling_lr": 0.005,
+        "rotation_lr": 0.001,
+        "percent_dense": 0.01,
+        "lambda_dssim": 0.2,
+        "opacity_cull": 0.005,
+        "densification_interval": 200,
+        "opacity_reset_interval": 3000,
+        "densify_from_iter": 500,
+        "densify_until_iter": 20000,
+        "opacity_reset_until": 20000,
+        "densify_grad_threshold": 0.0002,
+        "c_base_lr": 0.0025,
+        "sh_coeffs_lr": 0.0005,
+        "app_lr_init": 0.005,
+        "app_lr_final": 0.001,
+        "app_lr_delay_steps": 0,
+        "app_lr_delay_mult": 0.0,
+        "act_decode_lr": 0.0003,
+        "act_decode_lr_steps": [
+            5000,
+            15000
+        ],
+        "influence_cull": 0.001
+    },
+    "enc_dec_params": {
+        "vit_type": "vits",
+        "fm_checkpoint_dir": "fm_models/checkpoints/dinov2",
+        "upsample_input_by": 1,
+        "D_coarse": 256,
+        "vit_layer_index": 9,
+        "dino_shallow_layers": [
+            2
+        ],
+        "fusion_use_shuffle": true,
+        "downsample_rate": 8,
+        "dropout_rate": 0.3,
+        "matcher_attn_heads": 4,
+        "num_cross_attn_layers": 2,
+        "softmax_temperature": 0.1,
+        "W_default": 640
+    },
+    "matcher_opt_params": {
+        "matcher_opt_iterations": 15000,
+        "lambda_matching": 1.0,
+        "matching_loss": "dense",
+        "loss_neutral_radius_px": 12.0,
+        "loss_soft_targets": true,
+        "coarse_lr": 0.0002,
+        "coarse_lr_steps": [
+            5000
+        ],
+        "coarse_lr_decay": 0.333333,
+        "matcher_lr": 0.0002,
+        "matcher_lr_steps": [
+            5000
+        ],
+        "augmentation_strength": 0.5,
+        "use_rendered_image": false
+    },
+    "localization_params": {
+        "kg_score_thr": 0.1,
+        "kg_grad_thr": 0.1,
+        "kg_surface_depth_thr": 0.1,
+        "kg_opacity_thr": 0.3,
+        "kg_nms_radius": 0.05,
+        "clahe_clip_limit": 2.0,
+        "max_key_gaussians": 15000,
+        "coarse_alpha_thr": 0.9,
+        "coarse_depth_thr": 0.5,
+        "coarse_score_thr": 0.0,
+        "coarse_inlier_thr": 12.0,
+        "coarse_2d_loc_iterations": 2,
+        "inference_dtype": "fp32",
+        "mast3r_chk_dir": "fm_models/checkpoints/mast3r/",
+        "use_inv_depth": true
+    }
+}

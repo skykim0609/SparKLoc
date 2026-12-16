@@ -1,0 +1,7 @@
+[submodule "third_party/mast3r"]
+	path = third_party/mast3r
+	url = https://github.com/naver/mast3r
+	ignore = untracked
+[submodule "third_party/diff-gauss"]
+	path = third_party/diff-gauss
+	url = https://github.com/skykim0609/diff-gauss
